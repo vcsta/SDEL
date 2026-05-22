@@ -56,7 +56,7 @@ namespace CSFEnrollmentSystem.Forms
             this.card.Controls.Add(this.lblNew);
             this.card.Location = new System.Drawing.Point(90, 80);
             this.card.Name = "card";
-            this.card.Size = new System.Drawing.Size(420, 560);
+            this.card.Size = new System.Drawing.Size(420, 600);
             this.card.TabIndex = 0;
             // 
             // header
@@ -105,23 +105,23 @@ namespace CSFEnrollmentSystem.Forms
             // 
             // lblTitle
             // 
-            this.lblTitle.AutoSize = true;
+            this.lblTitle.AutoSize = false;
             this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
             this.lblTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(33)))), ((int)(((byte)(33)))));
-            this.lblTitle.Location = new System.Drawing.Point(32, 165);
+            this.lblTitle.Location = new System.Drawing.Point(32, 162);
             this.lblTitle.Name = "lblTitle";
-            this.lblTitle.Size = new System.Drawing.Size(182, 28);
+            this.lblTitle.Size = new System.Drawing.Size(356, 30);
             this.lblTitle.TabIndex = 1;
             this.lblTitle.Text = "Enrollment System";
             // 
             // lblSub
             // 
-            this.lblSub.AutoSize = true;
+            this.lblSub.AutoSize = false;
             this.lblSub.Font = new System.Drawing.Font("Segoe UI", 8.5F);
             this.lblSub.ForeColor = System.Drawing.Color.Gray;
-            this.lblSub.Location = new System.Drawing.Point(32, 193);
+            this.lblSub.Location = new System.Drawing.Point(32, 194);
             this.lblSub.Name = "lblSub";
-            this.lblSub.Size = new System.Drawing.Size(241, 20);
+            this.lblSub.Size = new System.Drawing.Size(356, 20);
             this.lblSub.TabIndex = 2;
             this.lblSub.Text = "Sign in to your account to continue";
             // 
@@ -131,7 +131,7 @@ namespace CSFEnrollmentSystem.Forms
             this.tabPanel.Controls.Add(this._btnStudent);
             this.tabPanel.Controls.Add(this._btnStaff);
             this.tabPanel.Controls.Add(this._btnRegistrar);
-            this.tabPanel.Location = new System.Drawing.Point(32, 226);
+            this.tabPanel.Location = new System.Drawing.Point(32, 228);
             this.tabPanel.Name = "tabPanel";
             this.tabPanel.Size = new System.Drawing.Size(356, 36);
             this.tabPanel.TabIndex = 3;
@@ -147,7 +147,7 @@ namespace CSFEnrollmentSystem.Forms
             this._btnStudent.Name = "_btnStudent";
             this._btnStudent.Size = new System.Drawing.Size(118, 36);
             this._btnStudent.TabIndex = 0;
-            this._btnStudent.Text = "Student / Applicant";
+            this._btnStudent.Text = "Student Applicant";
             this._btnStudent.UseVisualStyleBackColor = false;
             // 
             // _btnStaff
@@ -161,7 +161,7 @@ namespace CSFEnrollmentSystem.Forms
             this._btnStaff.Name = "_btnStaff";
             this._btnStaff.Size = new System.Drawing.Size(118, 36);
             this._btnStaff.TabIndex = 1;
-            this._btnStaff.Text = "Staff / Admin";
+            this._btnStaff.Text = "Admin";
             this._btnStaff.UseVisualStyleBackColor = true;
             // 
             // _btnRegistrar
@@ -180,12 +180,12 @@ namespace CSFEnrollmentSystem.Forms
             // 
             // lblUser
             // 
-            this.lblUser.AutoSize = true;
+            this.lblUser.AutoSize = false;
             this.lblUser.Font = new System.Drawing.Font("Segoe UI", 8.5F, System.Drawing.FontStyle.Bold);
             this.lblUser.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
-            this.lblUser.Location = new System.Drawing.Point(32, 280);
+            this.lblUser.Location = new System.Drawing.Point(32, 282);
             this.lblUser.Name = "lblUser";
-            this.lblUser.Size = new System.Drawing.Size(125, 20);
+            this.lblUser.Size = new System.Drawing.Size(356, 20);
             this.lblUser.TabIndex = 4;
             this.lblUser.Text = "Student ID / LRN";
             // 
@@ -193,20 +193,20 @@ namespace CSFEnrollmentSystem.Forms
             // 
             this._txtUsername.Font = new System.Drawing.Font("Segoe UI", 10F);
             this._txtUsername.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(33)))), ((int)(((byte)(33)))));
-            this._txtUsername.Location = new System.Drawing.Point(32, 304);
+            this._txtUsername.Location = new System.Drawing.Point(32, 306);
             this._txtUsername.Name = "_txtUsername";
             this._txtUsername.Size = new System.Drawing.Size(356, 30);
             this._txtUsername.TabIndex = 5;
-            this._txtUsername.Text = "e.g. 20250001";
+            this._txtUsername.Text = "";
             // 
             // lblPass
             // 
-            this.lblPass.AutoSize = true;
+            this.lblPass.AutoSize = false;
             this.lblPass.Font = new System.Drawing.Font("Segoe UI", 8.5F, System.Drawing.FontStyle.Bold);
             this.lblPass.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
-            this.lblPass.Location = new System.Drawing.Point(32, 348);
+            this.lblPass.Location = new System.Drawing.Point(32, 352);
             this.lblPass.Name = "lblPass";
-            this.lblPass.Size = new System.Drawing.Size(76, 20);
+            this.lblPass.Size = new System.Drawing.Size(356, 20);
             this.lblPass.TabIndex = 6;
             this.lblPass.Text = "Password";
             // 
@@ -214,23 +214,12 @@ namespace CSFEnrollmentSystem.Forms
             // 
             this._txtPassword.Font = new System.Drawing.Font("Segoe UI", 10F);
             this._txtPassword.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(33)))), ((int)(((byte)(33)))));
-            this._txtPassword.Location = new System.Drawing.Point(32, 372);
+            this._txtPassword.Location = new System.Drawing.Point(32, 376);
             this._txtPassword.Name = "_txtPassword";
             this._txtPassword.PasswordChar = '●';
             this._txtPassword.Size = new System.Drawing.Size(356, 30);
             this._txtPassword.TabIndex = 7;
-            // 
-            // lblForgot
-            // 
-            this.lblForgot.AutoSize = true;
-            this.lblForgot.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.lblForgot.Font = new System.Drawing.Font("Segoe UI", 8.5F, System.Drawing.FontStyle.Bold);
-            this.lblForgot.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(107)))), ((int)(((byte)(26)))), ((int)(((byte)(42)))));
-            this.lblForgot.Location = new System.Drawing.Point(260, 410);
-            this.lblForgot.Name = "lblForgot";
-            this.lblForgot.Size = new System.Drawing.Size(128, 20);
-            this.lblForgot.TabIndex = 8;
-            this.lblForgot.Text = "Forgot password?";
+
             // 
             // btnLogin
             // 
@@ -239,7 +228,7 @@ namespace CSFEnrollmentSystem.Forms
             this.btnLogin.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnLogin.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.btnLogin.ForeColor = System.Drawing.Color.White;
-            this.btnLogin.Location = new System.Drawing.Point(32, 450);
+            this.btnLogin.Location = new System.Drawing.Point(32, 456);
             this.btnLogin.Name = "btnLogin";
             this.btnLogin.Size = new System.Drawing.Size(356, 42);
             this.btnLogin.TabIndex = 9;
@@ -253,7 +242,7 @@ namespace CSFEnrollmentSystem.Forms
             this.lblNew.BackColor = System.Drawing.Color.Transparent;
             this.lblNew.Font = new System.Drawing.Font("Segoe UI", 8.5F);
             this.lblNew.ForeColor = System.Drawing.Color.Gray;
-            this.lblNew.Location = new System.Drawing.Point(32, 510);
+            this.lblNew.Location = new System.Drawing.Point(32, 516);
             this.lblNew.Name = "lblNew";
             this.lblNew.Size = new System.Drawing.Size(242, 20);
             this.lblNew.TabIndex = 10;
@@ -271,6 +260,7 @@ namespace CSFEnrollmentSystem.Forms
             this.MinimumSize = new System.Drawing.Size(540, 680);
             this.Name = "LoginForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.Text = "CSF Enrollment System – Login";
             this.Load += new System.EventHandler(this.LoginForm_Load);
             this.card.ResumeLayout(false);

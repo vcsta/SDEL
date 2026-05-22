@@ -54,6 +54,9 @@ CREATE TABLE students (
     previous_school NVARCHAR(150) NULL,
     last_year_level NVARCHAR(50)  NULL,
     photo_path      NVARCHAR(255) NULL,
+    class_section   NVARCHAR(50)  NULL,
+    enrollment_status NVARCHAR(30) NOT NULL DEFAULT 'Not Enrolled'
+                        CHECK (enrollment_status IN ('Enrolled','Not Enrolled','Dropped')),
     created_at      DATETIME      NOT NULL DEFAULT GETDATE(),
     FOREIGN KEY (user_id) REFERENCES users(user_id)
 );
@@ -281,8 +284,20 @@ GO
 IF NOT EXISTS (SELECT 1 FROM users WHERE username = 'admin')
 BEGIN
     INSERT INTO users (username, password, full_name, role) VALUES
-    ('admin',     'Admin123', 'System Administrator', 'Admin'),
-    ('registrar', 'Registrar123', 'Head Registrar',       'Registrar'),
-    ('cashier1',  'Cashier123', 'Cashier On Duty',      'Cashier');
+    ('admin', '3b612c75a7b5048a435fb6ec81e52ff92d6d795a8b5a9c17070f6a63c97a53b2', 'System Administrator', 'Admin');
+END
+GO
+
+IF NOT EXISTS (SELECT 1 FROM users WHERE username = 'registrar')
+BEGIN
+    INSERT INTO users (username, password, full_name, role) VALUES
+    ('registrar', '7f2689caeaf33345f39230bd10eadc1b845afbc40314ed9fc75b6d9c6b1c532c', 'Head Registrar', 'Registrar');
+END
+GO
+
+IF NOT EXISTS (SELECT 1 FROM users WHERE username = 'cashier1')
+BEGIN
+    INSERT INTO users (username, password, full_name, role) VALUES
+    ('cashier1', '17f6ac95a64ce52e0a827f824a7b73c324b2c9a1801e59089fa77f1b3463c0f2', 'Cashier On Duty', 'Cashier');
 END
 GO

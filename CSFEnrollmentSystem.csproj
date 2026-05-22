@@ -47,6 +47,7 @@
     <Compile Include="DAL\StudentDAL.cs" />
     <Compile Include="DAL\StudentDAL_Enhanced.cs" />
     <Compile Include="DAL\EnrollmentDAL.cs" />
+    <Compile Include="DAL\PortalWorkflowDAL.cs" />
     <Compile Include="DAL\PaymentDAL.cs" />
     <Compile Include="DAL\UniformDAL.cs" />
     <!-- Helpers -->
@@ -64,6 +65,18 @@
     </Compile>
     <Compile Include="Forms\LoginForm.Designer.cs">
       <DependentUpon>LoginForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\PortalFormBase.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\StudentPortalForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\RegistrarPortalForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\AdminEnrollmentForm.cs">
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Forms\MainForm.cs">
       <SubType>Form</SubType>

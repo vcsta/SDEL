@@ -334,12 +334,24 @@ namespace CSFEnrollmentSystem.Forms
                     g.DrawString(sub, f, b, new PointF(46, 32));
 
                 // Badge
-                (Color bgB, Color fgB) = badge switch
+                Color bgB;
+                Color fgB;
+
+                if (badge == "Required")
                 {
-                    "Required" => (C_REQ_BG, C_REQ_FG),
-                    "Optional" => (C_OPT_BG, C_OPT_FG),
-                    _ => (C_IFA_BG, C_IFA_FG)
-                };
+                    bgB = C_REQ_BG;
+                    fgB = C_REQ_FG;
+                }
+                else if (badge == "Optional")
+                {
+                    bgB = C_OPT_BG;
+                    fgB = C_OPT_FG;
+                }
+                else
+                {
+                    bgB = C_IFA_BG;
+                    fgB = C_IFA_FG;
+                }
                 using (var f = new Font("Segoe UI", 8f, FontStyle.Bold))
                 {
                     SizeF ts = g.MeasureString(badge, f);

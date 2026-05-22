@@ -110,8 +110,8 @@ namespace CSFEnrollmentSystem.Forms
                 }
             };
 
-            SetupTabButton(_btnStudent, "Student / Applicant", true);
-            SetupTabButton(_btnStaff, "Staff / Admin", false);
+            SetupTabButton(_btnStudent, "Student Applicant", true);
+            SetupTabButton(_btnStaff, "Admin", false);
             SetupTabButton(_btnRegistrar, "Registrar", false);
 
             _btnStudent.Click += (s, e) => SetRole("Student", _btnStudent);
@@ -130,6 +130,8 @@ namespace CSFEnrollmentSystem.Forms
 
             lblNew.Font = Palette.FontSmall;
             lblNew.ForeColor = Palette.TextMuted;
+
+            UpdateLoginText();
         }
 
         private void SetupTabButton(Button b, string text, bool active)
@@ -152,6 +154,40 @@ namespace CSFEnrollmentSystem.Forms
             }
             activeBtn.BackColor = Palette.Maroon;
             activeBtn.ForeColor = Color.White;
+
+            // Auto-clear textboxes when switching roles
+            _txtUsername.Clear();
+            _txtPassword.Clear();
+
+            UpdateLoginText();
+        }
+
+        private void UpdateLoginText()
+        {
+            if (_selectedRole == "Student")
+            {
+                lblTitle.Text = "Student Information Portal";
+                lblSub.Text = "Open the student application and registration forms";
+                lblUser.Text = "Username (not required for students)";
+                lblPass.Text = "Password (not required for students)";
+                btnLogin.Text = "Open Student Portal";
+            }
+            else if (_selectedRole == "Registrar")
+            {
+                lblTitle.Text = "Registrar Portal";
+                lblSub.Text = "Sign in to process exam passers and requirements";
+                lblUser.Text = "Registrar Username";
+                lblPass.Text = "Password";
+                btnLogin.Text = "Sign In to Registrar Portal";
+            }
+            else
+            {
+                lblTitle.Text = "Admin Enrollment";
+                lblSub.Text = "Sign in to finalize Stage 5 enrollment";
+                lblUser.Text = "Admin Username";
+                lblPass.Text = "Password";
+                btnLogin.Text = "Sign In to Admin Portal";
+            }
         }
 
         private void LoginForm_Load(object sender, EventArgs e)
@@ -160,6 +196,15 @@ namespace CSFEnrollmentSystem.Forms
 
         private void BtnLogin_Click(object sender, EventArgs e)
         {
+            if (_selectedRole == "Student")
+            {
+                var studentPortal = new StudentPortalForm();
+                studentPortal.Show();
+                this.Hide();
+                studentPortal.FormClosed += (s2, e2) => this.Show();
+                return;
+            }
+
             string user = UIHelper.GetText(_txtUsername);
             string pass = _txtPassword.Text.Trim();
 
@@ -177,11 +222,24 @@ namespace CSFEnrollmentSystem.Forms
                     MessageBox.Show("Invalid username or password. Please try again.", "Login Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
+                if (_selectedRole == "Registrar" && loggedIn.Role != "Registrar")
+                {
+                    MessageBox.Show("This account is not a Registrar account.", "Access Denied", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+                if (_selectedRole == "Staff" && loggedIn.Role != "Admin" && loggedIn.Role != "Staff")
+                {
+                    MessageBox.Show("This account is not an Admin account.", "Access Denied", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
 
-                var main = new MainForm(loggedIn);
-                main.Show();
+                Form next = _selectedRole == "Registrar"
+                    ? (Form)new RegistrarPortalForm()
+                    : new AdminEnrollmentForm();
+
+                next.Show();
                 this.Hide();
-                main.FormClosed += (s2, e2) => this.Close();
+                next.FormClosed += (s2, e2) => this.Show();
             }
             catch (Exception ex)
             {

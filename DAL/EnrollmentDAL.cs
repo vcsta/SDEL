@@ -36,8 +36,21 @@ namespace CSFEnrollmentSystem.DAL
         {
             const string sql = @"
                 UPDATE enrollments
-                SET current_step = @step, status = @status
-                WHERE enrollment_id = @id";
+                SET current_step = @step, status = @status, updated_at = GETDATE()
+                WHERE enrollment_id = @id;
+
+                IF COL_LENGTH('students', 'enrollment_status') IS NOT NULL
+                BEGIN
+                    UPDATE s
+                    SET enrollment_status =
+                        CASE WHEN @status = 'Enrolled' THEN 'Enrolled'
+                             WHEN @status = 'Rejected' THEN 'Not Enrolled'
+                             ELSE ISNULL(s.enrollment_status, 'Not Enrolled')
+                        END
+                    FROM students s
+                    JOIN enrollments e ON e.student_id = s.student_id
+                    WHERE e.enrollment_id = @id;
+                END";
 
             using (var conn = DatabaseHelper.OpenConnection())
             using (var cmd = new SqlCommand(sql, conn))
@@ -51,11 +64,21 @@ namespace CSFEnrollmentSystem.DAL
 
         public static void AssignSection(int enrollmentId, string section)
         {
-            const string sql = "UPDATE enrollments SET section = @sec WHERE enrollment_id = @id";
+            const string sql = @"
+                UPDATE enrollments SET section = @sec, updated_at = GETDATE() WHERE enrollment_id = @id;
+
+                IF COL_LENGTH('students', 'class_section') IS NOT NULL
+                BEGIN
+                    UPDATE s
+                    SET class_section = @sec
+                    FROM students s
+                    JOIN enrollments e ON e.student_id = s.student_id
+                    WHERE e.enrollment_id = @id;
+                END";
             using (var conn = DatabaseHelper.OpenConnection())
             using (var cmd = new SqlCommand(sql, conn))
             {
-                cmd.Parameters.AddWithValue("@sec", section);
+                cmd.Parameters.AddWithValue("@sec", string.IsNullOrWhiteSpace(section) ? (object)DBNull.Value : section);
                 cmd.Parameters.AddWithValue("@id",  enrollmentId);
                 cmd.ExecuteNonQuery();
             }

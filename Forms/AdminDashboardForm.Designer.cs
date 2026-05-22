@@ -25,6 +25,7 @@ namespace CSFEnrollmentSystem.Forms
             this.ClientSize = new System.Drawing.Size(2094, 1161);
             this.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Name = "AdminDashboardForm";
+            this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.Text = "Admin Dashboard";
             this.Load += new System.EventHandler(this.AdminDashboardForm_Load_1);
             this.ResumeLayout(false);

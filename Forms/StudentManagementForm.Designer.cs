@@ -25,6 +25,7 @@ namespace CSFEnrollmentSystem.Forms
             this.ClientSize = new System.Drawing.Size(1024, 768);
             this.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Name = "StudentManagementForm";
+            this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.Text = "Student Management";
             this.ResumeLayout(false);
         }
