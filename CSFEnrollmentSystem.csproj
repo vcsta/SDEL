@@ -71,20 +71,35 @@
     <Compile Include="Forms\MainForm.Designer.cs">
       <DependentUpon>MainForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="Forms\ApplicationPanel.cs">
-      <SubType>Component</SubType>
+    <Compile Include="Forms\ApplicationForm.cs">
+      <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Forms\TestingPanel.cs">
-      <SubType>Component</SubType>
+    <Compile Include="Forms\ApplicationForm.Designer.cs">
+      <DependentUpon>ApplicationForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="Forms\RequirementsPanel.cs">
-      <SubType>Component</SubType>
+    <Compile Include="Forms\TestingForm.cs">
+      <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Forms\PaymentPanel.cs">
-      <SubType>Component</SubType>
+    <Compile Include="Forms\TestingForm.Designer.cs">
+      <DependentUpon>TestingForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="Forms\UniformPanel.cs">
-      <SubType>Component</SubType>
+    <Compile Include="Forms\RequirementsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\RequirementsForm.Designer.cs">
+      <DependentUpon>RequirementsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\PaymentForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\PaymentForm.Designer.cs">
+      <DependentUpon>PaymentForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\UniformForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\UniformForm.Designer.cs">
+      <DependentUpon>UniformForm.cs</DependentUpon>
     </Compile>
     <Compile Include="Forms\AdminDashboardForm.cs">
       <SubType>Form</SubType>
@@ -99,16 +114,35 @@
       <DependentUpon>StudentManagementForm.cs</DependentUpon>
     </Compile>
     <Compile Include="Program.cs" />
+    <Compile Include="DumpCode.cs" />
+    <Compile Include="StepProgressControl.cs">
+      <SubType>Component</SubType>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="Forms\AdminDashboardForm.resx">
+      <DependentUpon>AdminDashboardForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\ApplicationForm.resx">
+      <DependentUpon>ApplicationForm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Forms\LoginForm.resx">
       <DependentUpon>LoginForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\MainForm.resx">
       <DependentUpon>MainForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\PaymentForm.resx">
+      <DependentUpon>PaymentForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\RequirementsForm.resx">
+      <DependentUpon>RequirementsForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\TestingForm.resx">
+      <DependentUpon>TestingForm.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

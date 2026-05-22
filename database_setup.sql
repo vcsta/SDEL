@@ -12,6 +12,10 @@ GO
 USE csf_enrollment;
 GO
 
+
+
+
+
 -- ──────────────────────────────────────────────
 --  USERS
 -- ──────────────────────────────────────────────
@@ -277,8 +281,8 @@ GO
 IF NOT EXISTS (SELECT 1 FROM users WHERE username = 'admin')
 BEGIN
     INSERT INTO users (username, password, full_name, role) VALUES
-    ('admin',     '13f812837d24804c47e47db9bbca78319ec62c6caf38730cede354b7a0574c7c', 'System Administrator', 'Admin'),
-    ('registrar', 'a2860ed412f09bb3ffa9257f0fb03685ff86931a7b69f50c073cd2f2fdcf9771', 'Head Registrar',       'Registrar'),
-    ('cashier1',  'b9f720057db66807ff60f312f86473f738767ebf1c1dc37913d3fd1798714db5', 'Cashier On Duty',      'Cashier');
+    ('admin',     'Admin123', 'System Administrator', 'Admin'),
+    ('registrar', 'Registrar123', 'Head Registrar',       'Registrar'),
+    ('cashier1',  'Cashier123', 'Cashier On Duty',      'Cashier');
 END
 GO

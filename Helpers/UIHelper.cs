@@ -325,6 +325,128 @@ namespace CSFEnrollmentSystem.Helpers
             string ph = tb.Tag as string;
             return (tb.Text == ph || string.IsNullOrWhiteSpace(tb.Text)) ? "" : tb.Text.Trim();
         }
+
+        // ══════════════════════════════════════════════════════════════════
+        //  Style* methods — apply theming to existing Designer controls
+        // ══════════════════════════════════════════════════════════════════
+
+        /// <summary>Apply standard text-box styling to an existing TextBox.</summary>
+        public static void StyleTextBox(TextBox tb, string placeholder = "")
+        {
+            tb.Font        = Palette.FontBase;
+            tb.ForeColor   = tb.ReadOnly ? Palette.TextMuted : Palette.TextPrimary;
+            tb.BackColor   = tb.ReadOnly ? Palette.Background : Palette.Surface;
+            tb.BorderStyle = BorderStyle.FixedSingle;
+            tb.Height      = 26;
+            tb.Tag         = placeholder;
+            if (!string.IsNullOrEmpty(placeholder) && !tb.ReadOnly)
+                SetPlaceholder(tb, placeholder);
+        }
+
+        /// <summary>Apply standard combo-box styling and populate items.</summary>
+        public static void StyleComboBox(ComboBox cb, string[] items)
+        {
+            cb.Font          = Palette.FontBase;
+            cb.ForeColor     = Palette.TextPrimary;
+            cb.BackColor     = Palette.Surface;
+            cb.DropDownStyle = ComboBoxStyle.DropDownList;
+            cb.FlatStyle     = FlatStyle.System;
+            cb.Height        = 26;
+            cb.Items.Clear();
+            cb.Items.AddRange(items);
+            if (cb.Items.Count > 0) cb.SelectedIndex = 0;
+        }
+
+        /// <summary>Apply standard date-picker styling.</summary>
+        public static void StyleDatePicker(DateTimePicker dtp)
+        {
+            dtp.Font   = Palette.FontBase;
+            dtp.Format = DateTimePickerFormat.Short;
+            dtp.Height = 26;
+        }
+
+        /// <summary>Apply multiline text-area styling to an existing TextBox.</summary>
+        public static void StyleTextArea(TextBox tb, string placeholder = "")
+        {
+            tb.Font        = Palette.FontBase;
+            tb.ForeColor   = Palette.TextPrimary;
+            tb.BackColor   = Palette.Surface;
+            tb.BorderStyle = BorderStyle.FixedSingle;
+            tb.Multiline   = true;
+            tb.ScrollBars  = ScrollBars.Vertical;
+            if (!string.IsNullOrEmpty(placeholder))
+            {
+                tb.Tag = placeholder;
+                SetPlaceholder(tb, placeholder);
+            }
+        }
+
+        /// <summary>Apply primary (maroon) button styling.</summary>
+        public static void StylePrimaryBtn(Button btn)
+        {
+            btn.Font      = Palette.FontBase;
+            btn.BackColor = Palette.Maroon;
+            btn.ForeColor = Color.White;
+            btn.FlatStyle = FlatStyle.Flat;
+            btn.Cursor    = Cursors.Hand;
+            btn.FlatAppearance.BorderSize  = 0;
+            btn.FlatAppearance.BorderColor = Palette.Maroon;
+        }
+
+        /// <summary>Apply outline button styling.</summary>
+        public static void StyleOutlineBtn(Button btn)
+        {
+            btn.Font      = Palette.FontBase;
+            btn.BackColor = Palette.Background;
+            btn.ForeColor = Palette.TextPrimary;
+            btn.FlatStyle = FlatStyle.Flat;
+            btn.Cursor    = Cursors.Hand;
+            btn.FlatAppearance.BorderSize  = 1;
+            btn.FlatAppearance.BorderColor = Palette.Border;
+        }
+
+        /// <summary>Apply gold accent button styling.</summary>
+        public static void StyleGoldBtn(Button btn, string text = null, int width = 160)
+        {
+            btn.Font      = Palette.FontBase;
+            btn.BackColor = Palette.Gold;
+            btn.ForeColor = Palette.MaroonDark;
+            btn.FlatStyle = FlatStyle.Flat;
+            btn.Cursor    = Cursors.Hand;
+            btn.FlatAppearance.BorderSize  = 0;
+            btn.FlatAppearance.BorderColor = Palette.Gold;
+            if (text != null) btn.Text = text;
+            btn.Width = width;
+        }
+
+        /// <summary>Apply success (green) button styling.</summary>
+        public static void StyleSuccessBtn(Button btn)
+        {
+            btn.Font      = Palette.FontBase;
+            btn.BackColor = Palette.Success;
+            btn.ForeColor = Color.White;
+            btn.FlatStyle = FlatStyle.Flat;
+            btn.Cursor    = Cursors.Hand;
+            btn.FlatAppearance.BorderSize  = 0;
+            btn.FlatAppearance.BorderColor = Palette.Success;
+        }
+
+        // ══════════════════════════════════════════════════════════════════
+        //  Drawing utilities
+        // ══════════════════════════════════════════════════════════════════
+
+        /// <summary>Returns a rounded-rectangle GraphicsPath. Caller must dispose.</summary>
+        public static GraphicsPath GetRoundPath(Rectangle rect, int radius)
+        {
+            var path = new GraphicsPath();
+            int d = radius * 2;
+            path.AddArc(rect.X, rect.Y, d, d, 180, 90);
+            path.AddArc(rect.Right - d, rect.Y, d, d, 270, 90);
+            path.AddArc(rect.Right - d, rect.Bottom - d, d, d, 0, 90);
+            path.AddArc(rect.X, rect.Bottom - d, d, d, 90, 90);
+            path.CloseFigure();
+            return path;
+        }
     }
 
     public enum BadgeType  { Pending, Success, Danger, Info }
